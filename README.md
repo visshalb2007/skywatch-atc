@@ -1,6 +1,6 @@
 # SKYWATCH ATC - Real-Time Air Traffic Surveillance Dashboard
 
-An enterprise-grade, high-resilience tactical Air Traffic Control (ATC) monitoring system built with Next.js 14 (App Router), TypeScript, Tailwind CSS, Leaflet, and Zustand, powered by live ADS-B telemetry from the OpenSky Network REST API.
+A real-time Air Traffic Control (ATC) surveillance dashboard built with Next.js 14 (App Router), TypeScript, Tailwind CSS, Leaflet, and Zustand, powered by live ADS-B telemetry from the OpenSky Network REST API.
 
 <img width="1917" height="893" alt="image" src="https://github.com/user-attachments/assets/a0fdc32e-289d-4fa0-87b5-0b86ba49d311" />
 

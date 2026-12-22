@@ -1,5 +1,12 @@
 import type { Config } from "tailwindcss";
 
+/**
+ * SkyWatch ATC colours resolve through CSS custom properties (RGB channels) so
+ * the whole chart workspace can switch between the night scope (default) and
+ * the paper chart theme at runtime.
+ */
+const token = (name: string) => `rgb(var(--rgb-${name}) / <alpha-value>)`;
+
 const config: Config = {
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -10,14 +17,21 @@ const config: Config = {
     extend: {
       colors: {
         atc: {
-          bg: "#ede9de",
-          surface: "#f8f5ee",
-          "surface-hover": "#e7e2d6",
-          border: "#c9c3b4",
-          text: "#0b2545",
-          muted: "#55657a",
-          accent: "#a8660f",
-          danger: "#c53030",
+          bg: token("bg"),
+          surface: token("surface"),
+          "surface-2": token("surface-2"),
+          "surface-hover": token("surface-hover"),
+          strip: token("strip"),
+          border: token("border"),
+          "border-strong": token("border-strong"),
+          text: token("text"),
+          muted: token("muted"),
+          faint: token("faint"),
+          accent: token("accent"),
+          "accent-bright": token("accent-bright"),
+          info: token("info"),
+          danger: token("danger"),
+          success: token("success"),
         },
       },
       fontFamily: {

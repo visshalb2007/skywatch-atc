@@ -6,9 +6,9 @@ import { Loader2 } from "lucide-react";
 const ATCMap = dynamic(() => import("./ATCMap"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-full w-full flex-col items-center justify-center bg-[#ede9de] space-y-2">
-      <Loader2 className="w-5 h-5 animate-spin text-[#55657a]" />
-      <span className="text-xs text-[#55657a]">Loading airspace map...</span>
+    <div className="flex h-full w-full flex-col items-center justify-center bg-atc-bg space-y-2">
+      <Loader2 className="w-5 h-5 animate-spin text-atc-muted" />
+      <span className="text-xs text-atc-muted">Loading airspace map...</span>
     </div>
   ),
 });

@@ -98,19 +98,19 @@ export default function FlightRosterTable({ isOpen, onClose }: Props) {
   if (!isOpen) return null;
 
   return (
-    <div className="absolute bottom-0 left-0 right-0 z-20 flex max-h-72 flex-col border-t-2 border-[#0b2545] bg-[#f8f5ee] text-xs text-[#0b2545] select-none">
+    <div className="absolute bottom-0 left-0 right-0 z-20 flex max-h-72 flex-col border-t-2 border-atc-text bg-atc-surface text-xs text-atc-text select-none">
       {/* Table Header Controls */}
-      <div className="px-4 py-2 border-b border-[#c9c3b4] bg-[#f1ede2] flex items-center justify-between">
+      <div className="px-4 py-2 border-b border-atc-border bg-atc-strip flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="font-semibold text-xs text-[#0b2545]">Airspace flight roster</span>
-          <span className="text-[11px] text-[#55657a] font-mono tabular-nums">
+          <span className="font-semibold text-xs text-atc-text">Airspace flight roster</span>
+          <span className="text-[11px] text-atc-muted font-mono tabular-nums">
             ({sortedAircraft.length} flights)
           </span>
         </div>
 
         <button
           onClick={onClose}
-          className="p-1 rounded-[2px] text-[#55657a] hover:text-[#0b2545] hover:bg-[#e7e2d6] transition-colors"
+          className="p-1 rounded-[2px] text-atc-muted hover:text-atc-text hover:bg-atc-surface-hover transition-colors"
         >
           <X className="w-3.5 h-3.5" />
         </button>
@@ -119,11 +119,11 @@ export default function FlightRosterTable({ isOpen, onClose }: Props) {
       {/* Table Grid */}
       <div className="overflow-x-auto overflow-y-auto flex-1">
         <table className="w-full text-left text-xs border-collapse">
-          <thead className="bg-[#f1ede2] sticky top-0 border-b border-[#c9c3b4] text-[11px] text-[#55657a] font-medium">
+          <thead className="bg-atc-strip sticky top-0 border-b border-atc-border text-[11px] text-atc-muted font-medium">
             <tr>
               <th
                 onClick={() => toggleSort("callsign")}
-                className="py-1.5 px-3 cursor-pointer hover:text-[#0b2545]"
+                className="py-1.5 px-3 cursor-pointer hover:text-atc-text"
               >
                 <div className="flex items-center gap-1">
                   <span>Callsign</span>
@@ -134,7 +134,7 @@ export default function FlightRosterTable({ isOpen, onClose }: Props) {
               <th className="py-1.5 px-3">Country</th>
               <th
                 onClick={() => toggleSort("altitude")}
-                className="py-1.5 px-3 cursor-pointer hover:text-[#0b2545]"
+                className="py-1.5 px-3 cursor-pointer hover:text-atc-text"
               >
                 <div className="flex items-center gap-1">
                   <span>Altitude</span>
@@ -143,7 +143,7 @@ export default function FlightRosterTable({ isOpen, onClose }: Props) {
               </th>
               <th
                 onClick={() => toggleSort("velocity")}
-                className="py-1.5 px-3 cursor-pointer hover:text-[#0b2545]"
+                className="py-1.5 px-3 cursor-pointer hover:text-atc-text"
               >
                 <div className="flex items-center gap-1">
                   <span>Speed</span>
@@ -152,7 +152,7 @@ export default function FlightRosterTable({ isOpen, onClose }: Props) {
               </th>
               <th
                 onClick={() => toggleSort("track")}
-                className="py-1.5 px-3 cursor-pointer hover:text-[#0b2545]"
+                className="py-1.5 px-3 cursor-pointer hover:text-atc-text"
               >
                 <div className="flex items-center gap-1">
                   <span>Track</span>
@@ -162,7 +162,7 @@ export default function FlightRosterTable({ isOpen, onClose }: Props) {
               <th className="py-1.5 px-3">V.Rate</th>
               <th
                 onClick={() => toggleSort("squawk")}
-                className="py-1.5 px-3 cursor-pointer hover:text-[#0b2545]"
+                className="py-1.5 px-3 cursor-pointer hover:text-atc-text"
               >
                 <div className="flex items-center gap-1">
                   <span>Squawk</span>
@@ -172,7 +172,7 @@ export default function FlightRosterTable({ isOpen, onClose }: Props) {
               <th className="py-1.5 px-3 text-right">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#c9c3b4]/60 font-mono text-[11px] tabular-nums">
+          <tbody className="divide-y divide-atc-border/60 font-mono text-[11px] tabular-nums">
             {sortedAircraft.map((ac) => {
               const isSelected = selectedIcao24 === ac.icao24;
               const isEmergency = ac.squawk === "7700";
@@ -183,19 +183,19 @@ export default function FlightRosterTable({ isOpen, onClose }: Props) {
                   onClick={() => setSelectedAircraft(ac.icao24)}
                   className={`cursor-pointer transition-colors ${
                     isSelected
-                      ? "bg-[#e7e2d6] text-[#a8660f] font-medium"
+                      ? "bg-atc-surface-hover text-atc-accent font-medium"
                       : isEmergency
-                      ? "bg-[#c53030]/10 text-[#c53030]"
-                      : "hover:bg-[#f0ebdf]"
+                      ? "bg-atc-danger/10 text-atc-danger"
+                      : "hover:bg-atc-surface-2"
                   }`}
                 >
-                  <td className="py-1.5 px-3 font-semibold text-[#0b2545]">
+                  <td className="py-1.5 px-3 font-semibold text-atc-text">
                     {ac.callsign}
                   </td>
-                  <td className="py-1.5 px-3 uppercase text-[#55657a]">
+                  <td className="py-1.5 px-3 uppercase text-atc-muted">
                     {ac.icao24}
                   </td>
-                  <td className="py-1.5 px-3 font-sans text-[#55657a] truncate max-w-[120px]">
+                  <td className="py-1.5 px-3 font-sans text-atc-muted truncate max-w-[120px]">
                     {ac.originCountry}
                   </td>
                   <td className="py-1.5 px-3">
@@ -219,7 +219,7 @@ export default function FlightRosterTable({ isOpen, onClose }: Props) {
                   <td className="py-1.5 px-3">
                     <span
                       className={
-                        isEmergency ? "text-[#c53030] font-bold" : "text-[#55657a]"
+                        isEmergency ? "text-atc-danger font-bold" : "text-atc-muted"
                       }
                     >
                       {ac.squawk || "---"}
@@ -227,9 +227,9 @@ export default function FlightRosterTable({ isOpen, onClose }: Props) {
                   </td>
                   <td className="py-1.5 px-3 text-right font-sans text-[10px]">
                     {ac.onGround ? (
-                      <span className="text-[#55657a]">Ground</span>
+                      <span className="text-atc-muted">Ground</span>
                     ) : (
-                      <span className="text-[#0b2545]">Airborne</span>
+                      <span className="text-atc-text">Airborne</span>
                     )}
                   </td>
                 </tr>

@@ -28,17 +28,17 @@ export default function FlightIntroAnimation({ onComplete }: Props) {
 
   return (
     <div className="atc-intro fixed inset-0 z-[1000] pointer-events-none overflow-hidden select-none flex items-center justify-center">
-      <div className="atc-strip w-[min(92vw,440px)] border-2 border-[#0b2545]/70 bg-[#f8f5ee] text-[#0b2545]">
-        <div className="flex items-center justify-between border-b border-[#0b2545]/25 px-4 py-1.5 font-mono text-[11px] text-[#55657a]">
+      <div className="atc-strip w-[min(92vw,440px)] border-2 border-atc-text/70 bg-atc-surface text-atc-text">
+        <div className="flex items-center justify-between border-b border-atc-text/25 px-4 py-1.5 font-mono text-[11px] text-atc-muted">
           <span>Flight progress strip</span>
           <span>ADS-B</span>
         </div>
         <div className="px-4 py-4">
           <p className="text-xl font-bold tracking-[-0.01em]">SkyWatch ATC</p>
-          <p className="mt-1 text-sm text-[#55657a]">Opening the airspace display</p>
+          <p className="mt-1 text-sm text-atc-muted">Opening the airspace display</p>
         </div>
-        <div className="flex border-t border-[#0b2545]/25 font-mono text-[10px] text-[#55657a]">
-          <span className="flex-1 border-r border-[#0b2545]/25 px-4 py-1.5">Feed OpenSky</span>
+        <div className="flex border-t border-atc-text/25 font-mono text-[10px] text-atc-muted">
+          <span className="flex-1 border-r border-atc-text/25 px-4 py-1.5">Feed OpenSky</span>
           <span className="flex-1 px-4 py-1.5">View chart and strips</span>
         </div>
       </div>

@@ -14,7 +14,7 @@ interface Props {
  * - Ground: Ground ochre (#e08a3c)
  * - Low (< 10,000 ft): Low-band green (#52c08a)
  * - Mid (10,000 - 25,000 ft): Airway blue (#4da3d9)
- * - High Cruise (25,000 - 38,000 ft): Terrain ochre (#e3b341)
+ * - High Cruise (25,000 - 38,000 ft): Terrain ochre (rgb(var(--rgb-accent-bright)))
  * - Upper Airspace (> 38,000 ft): Airspace plum (#b77bc9)
  * - Emergency Squawk: Alert red (#ff5a5f)
  * - Selected: chart white (#ffffff) with an ochre target ring
@@ -41,7 +41,7 @@ export function getVividAircraftColor(
     return "#4da3d9"; // Airway blue
   }
   if (altFt <= 38000) {
-    return "#e3b341"; // Terrain ochre
+    return "rgb(var(--rgb-accent-bright))"; // Terrain ochre
   }
   return "#b77bc9"; // Airspace plum
 }
@@ -61,8 +61,8 @@ function createMarkerHtml(aircraft: Aircraft, isSelected: boolean): string {
     <div class="relative flex items-center justify-center cursor-pointer" style="width: 28px; height: 28px; opacity: ${isStale ? 0.45 : 1};">
       ${
         isSelected
-          ? `<div class="absolute -inset-1.5 rounded-full border-2 border-[#e3b341] pointer-events-none"></div>
-             <div class="absolute left-7 top-0 bg-[#0f2238] border border-[#e3b341] text-[11px] font-mono font-bold text-[#e3b341] px-1.5 py-0.5 rounded-[2px] whitespace-nowrap z-50 pointer-events-none">
+          ? `<div class="absolute -inset-1.5 rounded-full border-2 border-atc-accent-bright pointer-events-none"></div>
+             <div class="absolute left-7 top-0 bg-[#0f2238] border border-atc-accent-bright text-[11px] font-mono font-bold text-atc-accent-bright px-1.5 py-0.5 rounded-[2px] whitespace-nowrap z-50 pointer-events-none">
                ${aircraft.callsign}
              </div>`
           : ""
@@ -202,7 +202,7 @@ export default function AircraftMarkerLayer({ map }: Props) {
             <div style="color: #b8c4d4; font-size: 10px; font-family: var(--font-data);">
               ${ac.originCountry} • ${ac.velocityKts ?? "---"} kts • ${ac.trueTrack ?? "---"}&deg;
             </div>
-            ${ac.squawk ? `<div style="font-size: 9px; color: #e3b341; font-family: var(--font-data);">Squawk ${ac.squawk}</div>` : ""}
+            ${ac.squawk ? `<div style="font-size: 9px; color: rgb(var(--rgb-accent-bright)); font-family: var(--font-data);">Squawk ${ac.squawk}</div>` : ""}
           </div>
         `;
 

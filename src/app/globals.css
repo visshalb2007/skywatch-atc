@@ -6,19 +6,79 @@
 
 /*
  * SkyWatch ATC — aeronautical chart & flight-progress-strip system.
- * Paper workspace around a dark chart scope, navy ink, airway blue, airspace magenta.
+ * Night scope is the default palette: deep flight-deck navy, cream data text,
+ * amber runway accents. The paper chart theme (warm paper, navy ink) is kept
+ * as a toggleable alternative via :root[data-theme="light"].
+ *
+ * Colours are stored as RGB channels (--rgb-*) so Tailwind's opacity modifiers
+ * keep working; the plain --bg/--surface/... aliases are derived from them for
+ * Leaflet overrides below.
  */
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --rgb-bg: 10 18 28;              /* #0a121c */
+  --rgb-surface: 17 27 42;         /* #111b2a */
+  --rgb-surface-2: 22 35 53;       /* #162335 */
+  --rgb-strip: 20 32 49;           /* #142031 */
+  --rgb-surface-hover: 30 46 68;   /* #1e2e44 */
+  --rgb-border: 43 62 84;          /* #2b3e54 */
+  --rgb-border-strong: 64 88 114;  /* #405872 */
+  --rgb-text: 233 231 222;         /* #e9e7de */
+  --rgb-muted: 150 167 186;        /* #96a7ba */
+  --rgb-faint: 112 130 150;        /* #708296 */
+  --rgb-accent: 227 179 65;        /* #e3b341 */
+  --rgb-accent-bright: 240 200 104;/* #f0c868 */
+  --rgb-info: 90 168 214;          /* #5aa8d6 */
+  --rgb-danger: 239 110 108;       /* #ef6e6c */
+  --rgb-success: 79 190 138;       /* #4fbe8a */
+  --rgb-scoped: 8 17 29;           /* #08111d */
+  --rgb-scoped-border: 43 79 112;  /* #2b4f70 */
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --rgb-bg: 237 233 222;           /* #ede9de */
+  --rgb-surface: 248 245 238;      /* #f8f5ee */
+  --rgb-surface-2: 239 234 223;    /* #efeadf */
+  --rgb-strip: 241 237 226;        /* #f1ede2 */
+  --rgb-surface-hover: 231 226 214;/* #e7e2d6 */
+  --rgb-border: 201 195 180;       /* #c9c3b4 */
+  --rgb-border-strong: 216 210 196;/* #d8d2c4 */
+  --rgb-text: 11 37 69;            /* #0b2545 */
+  --rgb-muted: 85 101 122;         /* #55657a */
+  --rgb-faint: 154 147 130;        /* #9a9382 */
+  --rgb-accent: 168 102 15;        /* #a8660f */
+  --rgb-accent-bright: 227 179 65; /* #e3b341 */
+  --rgb-info: 29 111 163;          /* #1d6fa3 */
+  --rgb-danger: 197 48 48;         /* #c53030 */
+  --rgb-success: 31 122 77;        /* #1f7a4d */
+  --rgb-scoped: 15 34 56;          /* #0f2238 */
+  --rgb-scoped-border: 39 75 110;  /* #274b6e */
+}
+
 :root {
-  --bg: #ede9de;
-  --surface: #f8f5ee;
-  --surface-hover: #e7e2d6;
-  --border: #c9c3b4;
-  --text: #0b2545;
-  --text-muted: #55657a;
-  --accent: #a8660f;
-  --accent-bright: #e3b341;
-  --scoped: #0f2238;
-  --scoped-border: #274b6e;
+  --bg: rgb(var(--rgb-bg));
+  --surface: rgb(var(--rgb-surface));
+  --surface-2: rgb(var(--rgb-surface-2));
+  --surface-hover: rgb(var(--rgb-surface-hover));
+  --strip: rgb(var(--rgb-strip));
+  --border: rgb(var(--rgb-border));
+  --border-strong: rgb(var(--rgb-border-strong));
+  --text: rgb(var(--rgb-text));
+  --text-muted: rgb(var(--rgb-muted));
+  --text-faint: rgb(var(--rgb-faint));
+  --accent: rgb(var(--rgb-accent));
+  --accent-bright: rgb(var(--rgb-accent-bright));
+  --info: rgb(var(--rgb-info));
+  --danger: rgb(var(--rgb-danger));
+  --success: rgb(var(--rgb-success));
+  --scoped: rgb(var(--rgb-scoped));
+  --scoped-border: rgb(var(--rgb-scoped-border));
+
   --font-ui: "Overpass", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-data: "Overpass Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -30,6 +90,7 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  transition: background-color 160ms ease, color 160ms ease;
 }
 
 h1,
@@ -48,12 +109,12 @@ kbd,
 }
 
 :focus-visible {
-  outline: 2px solid #1d6fa3;
+  outline: 2px solid rgb(var(--rgb-info));
   outline-offset: 2px;
 }
 
 ::selection {
-  background: #1d6fa3;
+  background: rgb(var(--rgb-info));
   color: #ffffff;
 }
 
@@ -62,7 +123,7 @@ kbd,
   font-variant-numeric: tabular-nums;
 }
 
-/* Slim scrollbars on paper */
+/* Slim scrollbars on the themed workspace */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -77,10 +138,10 @@ kbd,
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a9a292;
+  background: rgb(var(--rgb-faint));
 }
 
-/* Leaflet scope (the dark chart display inside the paper workspace) */
+/* Leaflet scope (the dark chart display inside the workspace) */
 .leaflet-container {
   background-color: var(--scoped) !important;
   font-family: var(--font-ui) !important;
@@ -88,7 +149,7 @@ kbd,
 }
 
 .leaflet-bar {
-  border: 1px solid rgba(11, 37, 69, 0.35) !important;
+  border: 1px solid rgb(var(--rgb-text) / 0.35) !important;
   box-shadow: none !important;
   border-radius: 2px !important;
   overflow: hidden;
@@ -97,7 +158,7 @@ kbd,
 .leaflet-bar a {
   background-color: var(--surface) !important;
   color: var(--text) !important;
-  border-bottom: 1px solid rgba(11, 37, 69, 0.18) !important;
+  border-bottom: 1px solid rgb(var(--rgb-text) / 0.18) !important;
   width: 28px !important;
   height: 28px !important;
   line-height: 28px !important;
@@ -111,14 +172,14 @@ kbd,
 }
 
 .leaflet-control-attribution {
-  background: rgba(11, 37, 69, 0.86) !important;
+  background: rgb(var(--rgb-scoped) / 0.86) !important;
   color: #d9d5c9 !important;
   font-size: 10px !important;
   padding: 2px 6px !important;
 }
 
 .leaflet-control-attribution a {
-  color: #e3b341 !important;
+  color: var(--accent-bright) !important;
   text-decoration: none;
 }
 
@@ -129,7 +190,7 @@ kbd,
 .leaflet-popup-content-wrapper {
   background: var(--surface) !important;
   color: var(--text) !important;
-  border: 1px solid rgba(11, 37, 69, 0.3) !important;
+  border: 1px solid rgb(var(--rgb-text) / 0.3) !important;
   border-radius: 2px !important;
   box-shadow: none !important;
   font-family: var(--font-ui) !important;
@@ -161,8 +222,8 @@ kbd,
 
 /* Hover tooltip over the dark chart */
 .atc-tooltip {
-  background-color: var(--scoped) !important;
-  border: 1px solid var(--scoped-border) !important;
+  background-color: rgb(15 34 56) !important;
+  border: 1px solid rgb(39 75 110) !important;
   border-radius: 2px !important;
   color: #f4efe3 !important;
   padding: 5px 8px !important;
@@ -171,12 +232,15 @@ kbd,
 }
 
 .atc-tooltip::before {
-  border-top-color: var(--scoped-border) !important;
+  border-top-color: rgb(39 75 110) !important;
 }
 
 /* Respect reduced motion for the strip intro and marker transitions */
 @media (prefers-reduced-motion: reduce) {
   .aircraft-icon-wrapper {
+    transition: none;
+  }
+  body {
     transition: none;
   }
 }

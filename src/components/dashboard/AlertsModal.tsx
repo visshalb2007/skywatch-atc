@@ -22,14 +22,14 @@ export default function AlertsModal({ isOpen, onClose }: Props) {
   const activeAlerts = alerts.filter((a) => !a.isDismissed);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b2545]/55">
-      <div className="flex max-h-[80vh] w-full max-w-xl flex-col overflow-hidden rounded-[2px] border border-[#0b2545]/30 bg-[#f8f5ee] text-[#0b2545] text-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-atc-text/55">
+      <div className="flex max-h-[80vh] w-full max-w-xl flex-col overflow-hidden rounded-[2px] border border-atc-text/30 bg-atc-surface text-atc-text text-xs">
         {/* Header */}
-        <div className="px-4 py-3 border-b border-[#c9c3b4] bg-[#f1ede2] flex items-center justify-between">
+        <div className="px-4 py-3 border-b border-atc-border bg-atc-strip flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-sm text-[#0b2545]">Airspace Alerts</span>
+            <span className="font-semibold text-sm text-atc-text">Airspace Alerts</span>
             {unreadAlertCount > 0 ? (
-              <span className="px-1.5 py-0.2 rounded-[2px] bg-[#c53030] text-white font-mono text-[10px] font-bold">
+              <span className="px-1.5 py-0.2 rounded-[2px] bg-atc-danger text-white font-mono text-[10px] font-bold">
                 {unreadAlertCount}
               </span>
             ) : null}
@@ -39,14 +39,14 @@ export default function AlertsModal({ isOpen, onClose }: Props) {
             {activeAlerts.length > 0 ? (
               <button
                 onClick={clearAllAlerts}
-                className="text-[11px] text-[#55657a] hover:text-[#0b2545] transition-colors"
+                className="text-[11px] text-atc-muted hover:text-atc-text transition-colors"
               >
                 Clear all
               </button>
             ) : null}
             <button
               onClick={onClose}
-              className="p-1 rounded-[2px] text-[#55657a] hover:text-[#0b2545] hover:bg-[#e7e2d6] transition-colors"
+              className="p-1 rounded-[2px] text-atc-muted hover:text-atc-text hover:bg-atc-surface-hover transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -56,7 +56,7 @@ export default function AlertsModal({ isOpen, onClose }: Props) {
         {/* Alerts List */}
         <div className="p-4 overflow-y-auto space-y-2 flex-1">
           {activeAlerts.length === 0 ? (
-            <div className="py-8 text-center text-[#55657a]">
+            <div className="py-8 text-center text-atc-muted">
               No active transponder emergencies or airspace alerts.
             </div>
           ) : (
@@ -69,28 +69,28 @@ export default function AlertsModal({ isOpen, onClose }: Props) {
                   key={alert.id}
                   className={`p-3 rounded-[2px] border flex items-start justify-between gap-3 ${
                     isCrit
-                      ? "bg-[#c53030]/10 border-[#c53030]/40"
-                      : "bg-[#e7e2d6]/50 border-[#c9c3b4]"
+                      ? "bg-atc-danger/10 border-atc-danger/40"
+                      : "bg-atc-surface-hover/50 border-atc-border"
                   }`}
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <span
                         className={`font-semibold text-xs ${
-                          isCrit ? "text-[#c53030]" : "text-[#a8660f]"
+                          isCrit ? "text-atc-danger" : "text-atc-accent"
                         }`}
                       >
                         {alert.title}
                       </span>
-                      <span className="text-[10px] text-[#55657a] font-mono">
+                      <span className="text-[10px] text-atc-muted font-mono">
                         {timeString}
                       </span>
                     </div>
-                    <div className="text-xs text-[#33465c]">{alert.message}</div>
-                    <div className="text-[11px] text-[#55657a] flex items-center gap-2 pt-0.5 font-mono">
-                      <span>Callsign: <strong className="text-[#0b2545]">{alert.callsign}</strong></span>
+                    <div className="text-xs text-atc-muted">{alert.message}</div>
+                    <div className="text-[11px] text-atc-muted flex items-center gap-2 pt-0.5 font-mono">
+                      <span>Callsign: <strong className="text-atc-text">{alert.callsign}</strong></span>
                       <span>•</span>
-                      <span>ICAO: <strong className="text-[#0b2545] uppercase">{alert.icao24}</strong></span>
+                      <span>ICAO: <strong className="text-atc-text uppercase">{alert.icao24}</strong></span>
                     </div>
                   </div>
 
@@ -100,14 +100,14 @@ export default function AlertsModal({ isOpen, onClose }: Props) {
                         setSelectedAircraft(alert.icao24);
                         onClose();
                       }}
-                      className="px-2 py-1 rounded-[2px] bg-[#c9c3b4] hover:bg-[#d8d2c4] text-[#0b2545] text-[11px] transition-colors font-medium"
+                      className="px-2 py-1 rounded-[2px] bg-atc-border hover:bg-atc-border-strong text-atc-text text-[11px] transition-colors font-medium"
                     >
                       Locate
                     </button>
                     <button
                       onClick={() => dismissAlert(alert.id)}
                       title="Dismiss"
-                      className="p-1 rounded-[2px] text-[#55657a] hover:text-[#0b2545] transition-colors"
+                      className="p-1 rounded-[2px] text-atc-muted hover:text-atc-text transition-colors"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>

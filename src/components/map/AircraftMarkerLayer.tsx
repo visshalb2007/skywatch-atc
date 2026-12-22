@@ -10,14 +10,14 @@ interface Props {
 }
 
 /**
- * Vivid, colorful altitude-band palette (Flightradar24 / aviation radar style):
- * - Ground: Safety Orange (#ff8800)
- * - Low (< 10,000 ft): Vivid Emerald Green (#00ff88)
- * - Mid (10,000 - 25,000 ft): Sky Cyan (#00e5ff)
- * - High Cruise (25,000 - 38,000 ft): Golden Amber (#ffcc00)
- * - Upper Airspace (> 38,000 ft): Electric Magenta (#e040fb)
- * - Emergency Squawk: Vivid Red (#ff1744)
- * - Selected: Pure White (#ffffff) with golden target ring
+ * Chart-display altitude-band palette (matched to the altitude legend):
+ * - Ground: Ground ochre (#e08a3c)
+ * - Low (< 10,000 ft): Low-band green (#52c08a)
+ * - Mid (10,000 - 25,000 ft): Airway blue (#4da3d9)
+ * - High Cruise (25,000 - 38,000 ft): Terrain ochre (#e3b341)
+ * - Upper Airspace (> 38,000 ft): Airspace plum (#b77bc9)
+ * - Emergency Squawk: Alert red (#ff5a5f)
+ * - Selected: chart white (#ffffff) with an ochre target ring
  */
 export function getVividAircraftColor(
   altFt: number | null,
@@ -29,21 +29,21 @@ export function getVividAircraftColor(
     return "#ffffff"; // Pure White on Gold
   }
   if (squawk === "7700" || squawk === "7600" || squawk === "7500") {
-    return "#ff1744"; // Vivid Emergency Red
+    return "#ff5a5f"; // Alert red
   }
   if (onGround) {
-    return "#ff8800"; // Ground Orange
+    return "#e08a3c"; // Ground ochre
   }
   if (altFt === null || altFt < 10000) {
-    return "#00ff88"; // Vivid Emerald Green
+    return "#52c08a"; // Low-band green
   }
   if (altFt <= 25000) {
-    return "#00e5ff"; // Sky Cyan
+    return "#4da3d9"; // Airway blue
   }
   if (altFt <= 38000) {
-    return "#ffcc00"; // Golden Amber
+    return "#e3b341"; // Terrain ochre
   }
-  return "#e040fb"; // Electric Magenta
+  return "#b77bc9"; // Airspace plum
 }
 
 function createMarkerHtml(aircraft: Aircraft, isSelected: boolean): string {
@@ -61,22 +61,22 @@ function createMarkerHtml(aircraft: Aircraft, isSelected: boolean): string {
     <div class="relative flex items-center justify-center cursor-pointer" style="width: 28px; height: 28px; opacity: ${isStale ? 0.45 : 1};">
       ${
         isSelected
-          ? `<div class="absolute -inset-2 rounded-full border-2 border-[#ffcc00] shadow-[0_0_10px_rgba(255,204,0,0.8)] pointer-events-none animate-pulse"></div>
-             <div class="absolute left-7 top-0 bg-[#0d1624] border border-[#ffcc00] text-[11px] font-mono font-bold text-[#ffcc00] px-1.5 py-0.5 rounded shadow-lg whitespace-nowrap z-50 pointer-events-none">
+          ? `<div class="absolute -inset-1.5 rounded-full border-2 border-[#e3b341] pointer-events-none"></div>
+             <div class="absolute left-7 top-0 bg-[#0f2238] border border-[#e3b341] text-[11px] font-mono font-bold text-[#e3b341] px-1.5 py-0.5 rounded-[2px] whitespace-nowrap z-50 pointer-events-none">
                ${aircraft.callsign}
              </div>`
           : ""
       }
       ${
         isEmergency
-          ? `<div class="absolute -inset-2 rounded-full border-2 border-[#ff1744] animate-ping pointer-events-none"></div>`
+          ? `<div class="absolute -inset-1.5 rounded-full border-2 border-[#ff5a5f] pointer-events-none"></div>`
           : ""
       }
       <div 
         class="aircraft-icon-wrapper" 
         style="transform: rotate(${heading}deg); width: 22px; height: 22px;"
       >
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="${color}" stroke="#070c14" stroke-width="1.2">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="${color}" stroke="#0b1622" stroke-width="1.2">
           <!-- Top-Down Airplane Silhouette -->
           <path d="M12 2c-.6 0-1 .4-1 1v6.5L3.5 14v2l7.5-2.5v5l-2 1.5V22l3-1 3 1v-2l-2-1.5v-5l7.5 2.5v-2L13 9.5V3c0-.6-.4-1-1-1z" />
         </svg>
@@ -193,16 +193,16 @@ export default function AircraftMarkerLayer({ map }: Props) {
 
         const tooltipContent = `
           <div style="font-size: 11px; line-height: 1.4; padding: 2px;">
-            <div style="font-weight: 700; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+            <div style="font-weight: 700; color: #f4efe3; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
               <span>${ac.callsign}</span>
               <span style="font-size: 9px; color: ${altColor}; font-weight: bold; font-family: var(--font-data);">
                 ${ac.onGround ? "GROUND" : `${ac.baroAltitudeFt?.toLocaleString() ?? "---"} FT`}
               </span>
             </div>
-            <div style="color: #94a3b8; font-size: 10px; font-family: var(--font-data);">
+            <div style="color: #b8c4d4; font-size: 10px; font-family: var(--font-data);">
               ${ac.originCountry} • ${ac.velocityKts ?? "---"} kts • ${ac.trueTrack ?? "---"}&deg;
             </div>
-            ${ac.squawk ? `<div style="font-size: 9px; color: #ffcc00; font-family: var(--font-data);">Squawk ${ac.squawk}</div>` : ""}
+            ${ac.squawk ? `<div style="font-size: 9px; color: #e3b341; font-family: var(--font-data);">Squawk ${ac.squawk}</div>` : ""}
           </div>
         `;
 

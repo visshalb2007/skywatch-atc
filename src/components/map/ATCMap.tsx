@@ -208,7 +208,7 @@ export default function ATCMap() {
       )}
 
       {/* Operational Basemap Switcher (Bottom-Left) */}
-      <div className="absolute bottom-4 left-4 z-10 flex items-center bg-[#161a20]/95 border border-[#262b33] rounded overflow-hidden text-xs shadow-md">
+      <div className="absolute bottom-4 left-4 z-10 flex items-center overflow-hidden rounded-[2px] border border-[#0b2545]/30 bg-[#f8f5ee]/95 text-xs">
         {(
           [
             { id: "dark", label: "Dark Gray" },
@@ -221,8 +221,8 @@ export default function ATCMap() {
             onClick={() => setBasemap(b.id)}
             className={`px-2.5 py-1 text-[11px] font-medium transition-colors ${
               basemap === b.id
-                ? "bg-[#262b33] text-[#f5a524]"
-                : "text-[#8b929c] hover:text-[#e6e8eb] hover:bg-[#1f242c]"
+                ? "bg-[#c9c3b4] text-[#a8660f]"
+                : "text-[#55657a] hover:text-[#0b2545] hover:bg-[#e7e2d6]"
             }`}
           >
             {b.label}

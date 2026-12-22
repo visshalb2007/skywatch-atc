@@ -12,9 +12,9 @@ export default function SimulationBanner() {
   const isRateLimited = connectionState === "rate_limited";
 
   return (
-    <div className="w-full px-4 py-1.5 text-xs font-sans flex items-center justify-between border-b border-[#262b33] bg-[#1a1f26] text-[#8b929c] z-20">
+    <div className="w-full px-4 py-1.5 text-xs font-sans flex items-center justify-between border-b border-[#c9c3b4] bg-[#f0ebdf] text-[#55657a] z-20">
       <div className="flex items-center gap-2">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#f5a524]" />
+        <span className="w-1.5 h-1.5 rounded-full bg-[#a8660f]" />
         <span>
           {isRateLimited
             ? "API rate-limit cooldown: Temporarily serving cached/recorded snapshot."
@@ -25,7 +25,7 @@ export default function SimulationBanner() {
       {isOfflineMode ? (
         <button
           onClick={toggleOfflineMode}
-          className="text-xs text-[#f5a524] hover:underline font-medium"
+          className="text-xs text-[#a8660f] hover:underline font-medium"
         >
           Switch to live API
         </button>

@@ -4,16 +4,23 @@
 
 @import "leaflet/dist/leaflet.css";
 
+/*
+ * SkyWatch ATC — aeronautical chart & flight-progress-strip system.
+ * Paper workspace around a dark chart scope, navy ink, airway blue, airspace magenta.
+ */
 :root {
-  --bg: #0f1216;
-  --surface: #161a20;
-  --surface-hover: #1f242c;
-  --border: #262b33;
-  --text: #e6e8eb;
-  --text-muted: #8b929c;
-  --accent: #f5a524;
-  --font-ui: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-data: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --bg: #ede9de;
+  --surface: #f8f5ee;
+  --surface-hover: #e7e2d6;
+  --border: #c9c3b4;
+  --text: #0b2545;
+  --text-muted: #55657a;
+  --accent: #a8660f;
+  --accent-bright: #e3b341;
+  --scoped: #0f2238;
+  --scoped-border: #274b6e;
+  --font-ui: "Overpass", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-data: "Overpass Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 body {
@@ -22,51 +29,75 @@ body {
   font-family: var(--font-ui);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* Tabular numbers for all telemetry data */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-ui);
+  letter-spacing: -0.01em;
+}
+
+code,
+pre,
+kbd,
+.font-mono {
+  font-family: var(--font-data);
+}
+
+:focus-visible {
+  outline: 2px solid #1d6fa3;
+  outline-offset: 2px;
+}
+
+::selection {
+  background: #1d6fa3;
+  color: #ffffff;
+}
+
+/* Tabular figures for telemetry */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle, standard scrollbars */
+/* Slim scrollbars on paper */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #111418;
+  background: var(--surface);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #262b33;
-  border-radius: 3px;
+  background: var(--border);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #343b46;
+  background: #a9a292;
 }
 
-/* Leaflet Operational Map container overrides */
+/* Leaflet scope (the dark chart display inside the paper workspace) */
 .leaflet-container {
-  background-color: var(--bg) !important;
+  background-color: var(--scoped) !important;
   font-family: var(--font-ui) !important;
   outline: none;
 }
 
-/* Clean, flat zoom control */
 .leaflet-bar {
-  border: 1px solid var(--border) !important;
+  border: 1px solid rgba(11, 37, 69, 0.35) !important;
   box-shadow: none !important;
-  border-radius: 4px !important;
+  border-radius: 2px !important;
   overflow: hidden;
 }
 
 .leaflet-bar a {
   background-color: var(--surface) !important;
   color: var(--text) !important;
-  border-bottom: 1px solid var(--border) !important;
+  border-bottom: 1px solid rgba(11, 37, 69, 0.18) !important;
   width: 28px !important;
   height: 28px !important;
   line-height: 28px !important;
@@ -76,18 +107,18 @@ body {
 
 .leaflet-bar a:hover {
   background-color: var(--surface-hover) !important;
-  color: #ffffff !important;
+  color: var(--text) !important;
 }
 
 .leaflet-control-attribution {
-  background: rgba(15, 18, 22, 0.85) !important;
-  color: var(--text-muted) !important;
+  background: rgba(11, 37, 69, 0.86) !important;
+  color: #d9d5c9 !important;
   font-size: 10px !important;
   padding: 2px 6px !important;
 }
 
 .leaflet-control-attribution a {
-  color: #b0b7c2 !important;
+  color: #e3b341 !important;
   text-decoration: none;
 }
 
@@ -95,7 +126,25 @@ body {
   text-decoration: underline;
 }
 
-/* Aircraft Marker Container */
+.leaflet-popup-content-wrapper {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid rgba(11, 37, 69, 0.3) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  font-family: var(--font-ui) !important;
+}
+
+.leaflet-popup-tip {
+  background: var(--surface) !important;
+  box-shadow: none !important;
+}
+
+.leaflet-popup-close-button {
+  color: var(--text-muted) !important;
+}
+
+/* Aircraft markers */
 .custom-aircraft-marker {
   background: transparent !important;
   border: none !important;
@@ -110,17 +159,24 @@ body {
   will-change: transform;
 }
 
-/* Tooltip for tactical hover */
+/* Hover tooltip over the dark chart */
 .atc-tooltip {
-  background-color: #161a20 !important;
-  border: 1px solid #262b33 !important;
-  border-radius: 4px !important;
-  color: #e6e8eb !important;
-  padding: 4px 8px !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+  background-color: var(--scoped) !important;
+  border: 1px solid var(--scoped-border) !important;
+  border-radius: 2px !important;
+  color: #f4efe3 !important;
+  padding: 5px 8px !important;
+  box-shadow: none !important;
   font-family: var(--font-ui) !important;
 }
 
 .atc-tooltip::before {
-  border-top-color: #262b33 !important;
+  border-top-color: var(--scoped-border) !important;
+}
+
+/* Respect reduced motion for the strip intro and marker transitions */
+@media (prefers-reduced-motion: reduce) {
+  .aircraft-icon-wrapper {
+    transition: none;
+  }
 }

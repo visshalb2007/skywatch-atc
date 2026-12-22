@@ -91,14 +91,20 @@ export default function Navbar({
   };
 
   return (
-    <header className="h-12 w-full bg-[#14171c] border-b border-[#262b33] px-4 flex items-center justify-between z-30 select-none">
+    <header className="h-12 w-full bg-[#f8f5ee] border-b-2 border-[#0b2545] px-4 flex items-center justify-between z-30 select-none">
       {/* Left: Brand, Region Selector, Live Count */}
       <div className="flex items-center gap-3">
-        <span className="font-semibold text-sm text-[#e6e8eb] tracking-tight">
-          SkyWatch ATC
+        <span className="inline-flex items-center gap-2">
+          <span
+            aria-hidden
+            className="grid h-6 w-7 place-items-center border-2 border-[#0b2545] font-mono text-[10px] font-bold leading-none"
+          >
+            SW
+          </span>
+          <span className="text-sm font-bold tracking-[-0.01em] text-[#0b2545]">SkyWatch ATC</span>
         </span>
 
-        <span className="h-4 w-px bg-[#262b33] hidden sm:block" />
+        <span className="h-4 w-px bg-[#c9c3b4] hidden sm:block" />
 
         {/* Region Selector */}
         <select
@@ -111,25 +117,25 @@ export default function Navbar({
               setRegion(selected);
             }
           }}
-          className="bg-[#161a20] border border-[#262b33] hover:border-[#38404d] text-xs text-[#e6e8eb] py-1 px-2 rounded focus:outline-none cursor-pointer transition-colors"
+          className="bg-[#f8f5ee] border border-[#c9c3b4] hover:border-[#9a9382] text-xs text-[#0b2545] py-1 px-2 rounded-[2px] focus:outline-none cursor-pointer transition-colors"
         >
           {customBbox && (
-            <option value="custom" className="bg-[#161a20] text-[#f5a524]">
+            <option value="custom" className="bg-[#f8f5ee] text-[#a8660f]">
               🌐 Live Viewport (Custom)
             </option>
           )}
           {AIRSPACE_REGIONS.map((region) => (
-            <option key={region.id} value={region.id} className="bg-[#161a20] text-[#e6e8eb]">
+            <option key={region.id} value={region.id} className="bg-[#f8f5ee] text-[#0b2545]">
               {region.name}
             </option>
           ))}
         </select>
 
         {/* Tracked Count with Colorful Live Pulse */}
-        <div className="flex items-center gap-1.5 text-xs text-[#8b929c] hidden md:flex">
-          <span className="w-2 h-2 rounded-full bg-[#00ff88] shadow-[0_0_6px_#00ff88] animate-pulse" />
+        <div className="flex items-center gap-1.5 text-xs text-[#55657a] hidden md:flex">
+          <span className="w-2 h-2 rounded-full bg-[#1f7a4d]" />
           <span>
-            <strong className="text-[#00ff88] font-mono tabular-nums font-bold">
+            <strong className="text-[#1f7a4d] font-mono tabular-nums font-bold">
               {totalAircraft.toLocaleString()}
             </strong>{" "}
             airborne
@@ -137,7 +143,7 @@ export default function Navbar({
         </div>
 
         {/* Status text */}
-        <span className="text-[11px] text-[#8b929c] hidden xl:inline border-l border-[#262b33] pl-3">
+        <span className="text-[11px] text-[#55657a] hidden xl:inline border-l border-[#c9c3b4] pl-3">
           {getStatusText()}
         </span>
       </div>
@@ -145,7 +151,7 @@ export default function Navbar({
       {/* Center: Quick Flight Search Input with Autocomplete */}
       <div className="relative max-w-xs w-full mx-2 hidden sm:block">
         <div className="relative flex items-center">
-          <Search className="w-3.5 h-3.5 text-[#8b929c] absolute left-2.5 pointer-events-none" />
+          <Search className="w-3.5 h-3.5 text-[#55657a] absolute left-2.5 pointer-events-none" />
           <input
             ref={searchInputRef}
             type="text"
@@ -153,17 +159,17 @@ export default function Navbar({
             value={searchQuery}
             onFocus={() => setIsSearchFocused(true)}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-[#161a20] border border-[#262b33] focus:border-[#4f5968] rounded pl-8 pr-7 py-1 text-xs text-[#e6e8eb] placeholder-[#555d68] focus:outline-none transition-colors"
+            className="w-full bg-[#f8f5ee] border border-[#c9c3b4] focus:border-[#1d6fa3] rounded-[2px] pl-8 pr-7 py-1 text-xs text-[#0b2545] placeholder-[#7c8590] focus:outline-none transition-colors"
           />
           {searchQuery ? (
             <button
               onClick={() => setSearchQuery("")}
-              className="absolute right-2 text-[#8b929c] hover:text-[#e6e8eb]"
+              className="absolute right-2 text-[#55657a] hover:text-[#0b2545]"
             >
               <X className="w-3 h-3" />
             </button>
           ) : (
-            <span className="absolute right-2 text-[10px] text-[#555d68] font-mono border border-[#262b33] px-1 rounded pointer-events-none">
+            <span className="absolute right-2 text-[10px] text-[#7c8590] font-mono border border-[#c9c3b4] px-1 rounded-[2px] pointer-events-none">
               /
             </span>
           )}
@@ -171,7 +177,7 @@ export default function Navbar({
 
         {/* Instant Autocomplete Dropdown */}
         {isSearchFocused && searchResults.length > 0 && (
-          <div className="absolute top-9 left-0 right-0 bg-[#161a20] border border-[#262b33] rounded shadow-2xl z-50 overflow-hidden divide-y divide-[#262b33]/60">
+          <div className="absolute top-9 left-0 right-0 bg-[#f8f5ee] border border-[#c9c3b4] rounded-[2px]  z-50 overflow-hidden divide-y divide-[#c9c3b4]/60">
             {searchResults.map((ac) => (
               <div
                 key={ac.icao24}
@@ -180,13 +186,13 @@ export default function Navbar({
                   setIsSearchFocused(false);
                   setSearchQuery("");
                 }}
-                className="px-3 py-2 hover:bg-[#1f242c] cursor-pointer flex items-center justify-between text-xs transition-colors"
+                className="px-3 py-2 hover:bg-[#e7e2d6] cursor-pointer flex items-center justify-between text-xs transition-colors"
               >
                 <div>
-                  <div className="font-mono font-semibold text-[#e6e8eb]">{ac.callsign}</div>
-                  <div className="text-[10px] text-[#8b929c]">{ac.originCountry} • {ac.icao24.toUpperCase()}</div>
+                  <div className="font-mono font-semibold text-[#0b2545]">{ac.callsign}</div>
+                  <div className="text-[10px] text-[#55657a]">{ac.originCountry} • {ac.icao24.toUpperCase()}</div>
                 </div>
-                <div className="text-right font-mono text-[11px] tabular-nums text-[#8b929c]">
+                <div className="text-right font-mono text-[11px] tabular-nums text-[#55657a]">
                   <div>{ac.onGround ? "Ground" : `${ac.baroAltitudeFt?.toLocaleString()} ft`}</div>
                   <div>{ac.velocityKts ? `${ac.velocityKts} kts` : ""}</div>
                 </div>
@@ -200,10 +206,10 @@ export default function Navbar({
       <div className="flex items-center gap-1.5 text-xs">
         <button
           onClick={onToggleFilters}
-          className={`px-2.5 py-1 rounded transition-colors ${
+          className={`px-2.5 py-1 rounded-[2px] transition-colors ${
             isFilterOpen
-              ? "bg-[#1e232b] text-[#f5a524] font-medium border border-[#38404d]"
-              : "text-[#8b929c] hover:text-[#e6e8eb] hover:bg-[#1e232b]"
+              ? "bg-[#efeadf] text-[#a8660f] font-medium border border-[#9a9382]"
+              : "text-[#55657a] hover:text-[#0b2545] hover:bg-[#efeadf]"
           }`}
         >
           Filters
@@ -211,10 +217,10 @@ export default function Navbar({
 
         <button
           onClick={onToggleTable}
-          className={`px-2.5 py-1 rounded transition-colors ${
+          className={`px-2.5 py-1 rounded-[2px] transition-colors ${
             isTableOpen
-              ? "bg-[#1e232b] text-[#f5a524] font-medium border border-[#38404d]"
-              : "text-[#8b929c] hover:text-[#e6e8eb] hover:bg-[#1e232b]"
+              ? "bg-[#efeadf] text-[#a8660f] font-medium border border-[#9a9382]"
+              : "text-[#55657a] hover:text-[#0b2545] hover:bg-[#efeadf]"
           }`}
         >
           Roster
@@ -222,25 +228,25 @@ export default function Navbar({
 
         <button
           onClick={onToggleAlerts}
-          className="px-2.5 py-1 rounded text-[#8b929c] hover:text-[#e6e8eb] hover:bg-[#1e232b] transition-colors relative flex items-center gap-1.5"
+          className="px-2.5 py-1 rounded-[2px] text-[#55657a] hover:text-[#0b2545] hover:bg-[#efeadf] transition-colors relative flex items-center gap-1.5"
         >
           <span>Alerts</span>
           {unreadAlertCount > 0 && (
-            <span className="px-1.5 py-0.2 rounded bg-[#e05252] text-white text-[10px] font-mono tabular-nums font-bold">
+            <span className="px-1.5 py-0.2 rounded-[2px] bg-[#c53030] text-white text-[10px] font-mono tabular-nums font-bold">
               {unreadAlertCount}
             </span>
           )}
         </button>
 
-        <span className="h-3.5 w-px bg-[#262b33] mx-1 hidden sm:block" />
+        <span className="h-3.5 w-px bg-[#c9c3b4] mx-1 hidden sm:block" />
 
         {/* Dead Reckoning Toggle */}
         <button
           onClick={toggleDeadReckoning}
-          className={`px-2 py-1 rounded text-[11px] font-mono transition-colors hidden md:block ${
+          className={`px-2 py-1 rounded-[2px] text-[11px] font-mono transition-colors hidden md:block ${
             deadReckoningEnabled
-              ? "text-[#f5a524] hover:bg-[#1e232b]"
-              : "text-[#8b929c] hover:text-[#e6e8eb] hover:bg-[#1e232b]"
+              ? "text-[#a8660f] hover:bg-[#efeadf]"
+              : "text-[#55657a] hover:text-[#0b2545] hover:bg-[#efeadf]"
           }`}
           title="Toggle 1Hz Dead Reckoning Motion Extrapolation"
         >
@@ -250,10 +256,10 @@ export default function Navbar({
         {/* Trails Toggle */}
         <button
           onClick={toggleShowTrails}
-          className={`px-2 py-1 rounded text-[11px] font-mono transition-colors hidden md:block ${
+          className={`px-2 py-1 rounded-[2px] text-[11px] font-mono transition-colors hidden md:block ${
             showTrails
-              ? "text-[#f5a524] hover:bg-[#1e232b]"
-              : "text-[#8b929c] hover:text-[#e6e8eb] hover:bg-[#1e232b]"
+              ? "text-[#a8660f] hover:bg-[#efeadf]"
+              : "text-[#55657a] hover:text-[#0b2545] hover:bg-[#efeadf]"
           }`}
           title="Toggle Flight Path Trails"
         >
@@ -263,10 +269,10 @@ export default function Navbar({
         {/* Simulation Toggle */}
         <button
           onClick={toggleOfflineMode}
-          className={`px-2 py-1 rounded text-[11px] font-mono transition-colors ${
+          className={`px-2 py-1 rounded-[2px] text-[11px] font-mono transition-colors ${
             isOfflineMode
-              ? "text-[#f5a524] bg-[#1e232b]"
-              : "text-[#8b929c] hover:text-[#e6e8eb] hover:bg-[#1e232b]"
+              ? "text-[#a8660f] bg-[#efeadf]"
+              : "text-[#55657a] hover:text-[#0b2545] hover:bg-[#efeadf]"
           }`}
           title="Toggle Offline Simulation Dataset"
         >
@@ -278,7 +284,7 @@ export default function Navbar({
           <button
             onClick={onReplayIntro}
             title="Play cinematic jet flyover animation"
-            className="px-2 py-1 rounded text-[11px] font-sans text-[#00e5ff] hover:bg-[#1e232b] border border-[#00e5ff]/30 transition-colors hidden lg:flex items-center gap-1"
+            className="px-2 py-1 rounded-[2px] text-[11px] font-sans text-[#1d6fa3] hover:bg-[#efeadf] border border-[#1d6fa3]/30 transition-colors hidden lg:flex items-center gap-1"
           >
             <span>✈ Flyover</span>
           </button>
@@ -288,7 +294,7 @@ export default function Navbar({
         <button
           onClick={onRefresh}
           title="Refresh airspace data"
-          className="p-1.5 rounded text-[#8b929c] hover:text-[#e6e8eb] hover:bg-[#1e232b] transition-colors ml-1"
+          className="p-1.5 rounded-[2px] text-[#55657a] hover:text-[#0b2545] hover:bg-[#efeadf] transition-colors ml-1"
         >
           <RefreshCw className="w-3.5 h-3.5" />
         </button>

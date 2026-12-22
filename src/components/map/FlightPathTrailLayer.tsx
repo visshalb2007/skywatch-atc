@@ -45,7 +45,7 @@ export default function FlightPathTrailLayer({ map }: Props) {
 
     // Thin 1.5px operational track line in accent amber
     const polyline = L.polyline(latLngs, {
-      color: "#f5a524",
+      color: "#e3b341",
       weight: 1.5,
       opacity: 0.85,
       lineCap: "round",
@@ -64,16 +64,16 @@ export default function FlightPathTrailLayer({ map }: Props) {
 
       const waypointMarker = L.circleMarker([pt.lat, pt.lon], {
         radius: 2.5,
-        color: "#f5a524",
+        color: "#e3b341",
         weight: 1,
-        fillColor: "#161a20",
+        fillColor: "#f8f5ee",
         fillOpacity: 1,
       });
 
       const tooltipHtml = `
         <div style="font-size: 11px; font-family: var(--font-data);">
-          <div style="color: #8b929c;">Point #${index + 1} • ${formattedTime} (${timeAgoSecs}s ago)</div>
-          <div style="color: #e6e8eb;">${pt.altitudeFeet?.toLocaleString() ?? "---"} ft • ${pt.velocityKnots ?? "---"} kts • ${pt.heading ?? "---"}&deg;</div>
+          <div style="color: #55657a;">Point #${index + 1} • ${formattedTime} (${timeAgoSecs}s ago)</div>
+          <div style="color: #0b2545;">${pt.altitudeFeet?.toLocaleString() ?? "---"} ft • ${pt.velocityKnots ?? "---"} kts • ${pt.heading ?? "---"}&deg;</div>
         </div>
       `;
 

@@ -22,14 +22,14 @@ export default function AlertsModal({ isOpen, onClose }: Props) {
   const activeAlerts = alerts.filter((a) => !a.isDismissed);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[2px]">
-      <div className="w-full max-w-xl bg-[#161a20] border border-[#262b33] rounded shadow-2xl overflow-hidden text-[#e6e8eb] flex flex-col max-h-[80vh] text-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b2545]/55">
+      <div className="flex max-h-[80vh] w-full max-w-xl flex-col overflow-hidden rounded-[2px] border border-[#0b2545]/30 bg-[#f8f5ee] text-[#0b2545] text-xs">
         {/* Header */}
-        <div className="px-4 py-3 border-b border-[#262b33] bg-[#14171c] flex items-center justify-between">
+        <div className="px-4 py-3 border-b border-[#c9c3b4] bg-[#f1ede2] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-sm text-[#e6e8eb]">Airspace Alerts</span>
+            <span className="font-semibold text-sm text-[#0b2545]">Airspace Alerts</span>
             {unreadAlertCount > 0 ? (
-              <span className="px-1.5 py-0.2 rounded bg-[#e05252] text-white font-mono text-[10px] font-bold">
+              <span className="px-1.5 py-0.2 rounded-[2px] bg-[#c53030] text-white font-mono text-[10px] font-bold">
                 {unreadAlertCount}
               </span>
             ) : null}
@@ -39,14 +39,14 @@ export default function AlertsModal({ isOpen, onClose }: Props) {
             {activeAlerts.length > 0 ? (
               <button
                 onClick={clearAllAlerts}
-                className="text-[11px] text-[#8b929c] hover:text-[#e6e8eb] transition-colors"
+                className="text-[11px] text-[#55657a] hover:text-[#0b2545] transition-colors"
               >
                 Clear all
               </button>
             ) : null}
             <button
               onClick={onClose}
-              className="p-1 rounded text-[#8b929c] hover:text-[#e6e8eb] hover:bg-[#1f242c] transition-colors"
+              className="p-1 rounded-[2px] text-[#55657a] hover:text-[#0b2545] hover:bg-[#e7e2d6] transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -56,7 +56,7 @@ export default function AlertsModal({ isOpen, onClose }: Props) {
         {/* Alerts List */}
         <div className="p-4 overflow-y-auto space-y-2 flex-1">
           {activeAlerts.length === 0 ? (
-            <div className="py-8 text-center text-[#8b929c]">
+            <div className="py-8 text-center text-[#55657a]">
               No active transponder emergencies or airspace alerts.
             </div>
           ) : (
@@ -67,30 +67,30 @@ export default function AlertsModal({ isOpen, onClose }: Props) {
               return (
                 <div
                   key={alert.id}
-                  className={`p-3 rounded border flex items-start justify-between gap-3 ${
+                  className={`p-3 rounded-[2px] border flex items-start justify-between gap-3 ${
                     isCrit
-                      ? "bg-[#e05252]/10 border-[#e05252]/40"
-                      : "bg-[#1f242c]/50 border-[#262b33]"
+                      ? "bg-[#c53030]/10 border-[#c53030]/40"
+                      : "bg-[#e7e2d6]/50 border-[#c9c3b4]"
                   }`}
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <span
                         className={`font-semibold text-xs ${
-                          isCrit ? "text-[#e05252]" : "text-[#f5a524]"
+                          isCrit ? "text-[#c53030]" : "text-[#a8660f]"
                         }`}
                       >
                         {alert.title}
                       </span>
-                      <span className="text-[10px] text-[#8b929c] font-mono">
+                      <span className="text-[10px] text-[#55657a] font-mono">
                         {timeString}
                       </span>
                     </div>
-                    <div className="text-xs text-[#c2cedb]">{alert.message}</div>
-                    <div className="text-[11px] text-[#8b929c] flex items-center gap-2 pt-0.5 font-mono">
-                      <span>Callsign: <strong className="text-[#e6e8eb]">{alert.callsign}</strong></span>
+                    <div className="text-xs text-[#33465c]">{alert.message}</div>
+                    <div className="text-[11px] text-[#55657a] flex items-center gap-2 pt-0.5 font-mono">
+                      <span>Callsign: <strong className="text-[#0b2545]">{alert.callsign}</strong></span>
                       <span>•</span>
-                      <span>ICAO: <strong className="text-[#e6e8eb] uppercase">{alert.icao24}</strong></span>
+                      <span>ICAO: <strong className="text-[#0b2545] uppercase">{alert.icao24}</strong></span>
                     </div>
                   </div>
 
@@ -100,14 +100,14 @@ export default function AlertsModal({ isOpen, onClose }: Props) {
                         setSelectedAircraft(alert.icao24);
                         onClose();
                       }}
-                      className="px-2 py-1 rounded bg-[#262b33] hover:bg-[#343b46] text-[#e6e8eb] text-[11px] transition-colors font-medium"
+                      className="px-2 py-1 rounded-[2px] bg-[#c9c3b4] hover:bg-[#d8d2c4] text-[#0b2545] text-[11px] transition-colors font-medium"
                     >
                       Locate
                     </button>
                     <button
                       onClick={() => dismissAlert(alert.id)}
                       title="Dismiss"
-                      className="p-1 rounded text-[#8b929c] hover:text-[#e6e8eb] transition-colors"
+                      className="p-1 rounded-[2px] text-[#55657a] hover:text-[#0b2545] transition-colors"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>

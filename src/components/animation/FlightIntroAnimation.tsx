@@ -6,64 +6,76 @@ interface Props {
   onComplete?: () => void;
 }
 
+/**
+ * One orchestrated opening moment: a single flight-progress strip is laid on the
+ * scope, holds briefly, and fades out. No particles, no neon flyover.
+ */
 export default function FlightIntroAnimation({ onComplete }: Props) {
   const [isVisible, setIsVisible] = useState(true);
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
 
   useEffect(() => {
-    // Run strictly once on mount - immune to parent re-renders
     const timer = setTimeout(() => {
       setIsVisible(false);
       onCompleteRef.current?.();
-    }, 2000);
+    }, 1500);
 
     return () => clearTimeout(timer);
-  }, []); // Empty dependency array ensures timers are never reset by parent renders
+  }, []);
 
   if (!isVisible) return null;
 
   return (
-    <div className="fixed inset-0 z-[1000] pointer-events-none overflow-hidden select-none">
-      {/* High-Speed Jet Flying Diagonally Across The Screen */}
-      <div className="fly-across-banner absolute flex items-center">
-        {/* Engine Contrail */}
-        <div className="h-[2px] w-96 bg-gradient-to-r from-transparent via-[#00e5ff]/60 to-[#00ff88] rounded-full filter blur-[0.5px]" />
-
-        {/* Tactical Jet Icon */}
-        <div className="relative text-[#00ff88] filter drop-shadow(0 0 10px rgba(0,255,136,0.9))">
-          <svg
-            width="44"
-            height="44"
-            viewBox="0 0 24 24"
-            fill="#00ff88"
-            className="transform rotate-45"
-          >
-            <path d="M12 2c-.6 0-1 .4-1 1v6.5L3.5 14v2l7.5-2.5v5l-2 1.5V22l3-1 3 1v-2l-2-1.5v-5l7.5 2.5v-2L13 9.5V3c0-.6-.4-1-1-1z" />
-          </svg>
-          <div className="absolute top-1 left-2 w-2 h-2 rounded-full bg-[#00e5ff] animate-ping" />
+    <div className="atc-intro fixed inset-0 z-[1000] pointer-events-none overflow-hidden select-none flex items-center justify-center">
+      <div className="atc-strip w-[min(92vw,440px)] border-2 border-[#0b2545]/70 bg-[#f8f5ee] text-[#0b2545]">
+        <div className="flex items-center justify-between border-b border-[#0b2545]/25 px-4 py-1.5 font-mono text-[11px] text-[#55657a]">
+          <span>Flight progress strip</span>
+          <span>ADS-B</span>
+        </div>
+        <div className="px-4 py-4">
+          <p className="text-xl font-bold tracking-[-0.01em]">SkyWatch ATC</p>
+          <p className="mt-1 text-sm text-[#55657a]">Opening the airspace display</p>
+        </div>
+        <div className="flex border-t border-[#0b2545]/25 font-mono text-[10px] text-[#55657a]">
+          <span className="flex-1 border-r border-[#0b2545]/25 px-4 py-1.5">Feed OpenSky</span>
+          <span className="flex-1 px-4 py-1.5">View chart and strips</span>
         </div>
       </div>
 
       <style jsx>{`
-        @keyframes flyAcross {
-          0% {
-            transform: translate(-30vw, 115vh) rotate(-35deg);
+        .atc-intro {
+          background: rgba(15, 34, 56, 0.94);
+          animation: atcIntroFade 1500ms ease forwards;
+        }
+        .atc-strip {
+          animation: atcStripIn 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes atcStripIn {
+          from {
             opacity: 0;
+            transform: translateY(12px);
           }
-          10% {
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        @keyframes atcIntroFade {
+          0% {
             opacity: 1;
           }
-          90% {
+          78% {
             opacity: 1;
           }
           100% {
-            transform: translate(125vw, -25vh) rotate(-35deg);
             opacity: 0;
           }
         }
-        .fly-across-banner {
-          animation: flyAcross 1.8s cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
+        @media (prefers-reduced-motion: reduce) {
+          .atc-strip {
+            animation: none;
+          }
         }
       `}</style>
     </div>

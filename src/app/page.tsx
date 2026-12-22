@@ -59,8 +59,10 @@ export default function AirTrafficDashboard() {
       <SimulationBanner />
 
       {/* Main Interactive Map Canvas */}
-      <main className="relative flex-1 w-full h-full overflow-hidden">
-        <ATCMapContainer />
+      <main className="relative flex-1 w-full overflow-hidden bg-[#ede9de] p-2 md:p-3">
+        <div className="relative h-full w-full overflow-hidden rounded-[2px] border border-[#0b2545]/30">
+          <ATCMapContainer />
+        </div>
 
         {/* Colorful Altitude Spectrum Legend */}
         <AltitudeLegend />

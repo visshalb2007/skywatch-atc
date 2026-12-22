@@ -261,8 +261,8 @@ SkyWatch ATC adheres to clean operational ATC ergonomics (referenced from operat
 
 ### Step 1: Clone Repository
 ```bash
-git clone https://github.com/visshalb2007/air-traffic-view.git
-cd air-traffic-view
+git clone https://github.com/visshalb2007/skywatch-atc.git
+cd skywatch-atc
 ```
 
 ### Step 2: Install Dependencies
@@ -304,7 +304,7 @@ npm run start
 ## 10. Project Structure
 
 ```
-air-traffic-view/
+skywatch-atc/
 ├── .env.local                       # Private environment variables (API credentials)
 ├── .env.example                     # Environment template configuration
 ├── README.md                        # Primary engineering documentation
